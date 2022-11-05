@@ -1,9 +1,9 @@
 ## Introduction
-There are 9 different environment variables that need to be set to run the DRC Admin Panel. This article provides a description of each one as well as instructions for how to set their values.
+There are nine different environment variables that need to be set to run the DRC Admin Panel. This article provides a description of each one as well as instructions for how to set their values.
 
 By the end your .env.local file should look something like this:
 
-### Example .env.local contents
+### Example .env.local
 ```
 MONGODB_URI="mongodb://localhost:27017/drc"
 GOOGLE_CLIENT_ID=123456789-q1w2e3r4t5y6u7i8o9p.apps.googleusercontent.com
@@ -23,6 +23,25 @@ BUCKET_NAME=bucket-name
 This is the [connection string](https://www.mongodb.com/docs/manual/reference/connection-string/) to your MongoDB database. If you installed [MongoDB Community Edition](https://www.mongodb.com/docs/manual/administration/install-community/) following the instructions [here](https://github.com/jwiggenhorn/drc-admin-panel#getting-started), you can simply use the connection string `"mongodb://localhost:27017/drc"`, where drc is the name of the database. Note that if the database does not exist it will be created automatically.
 
 The deployed DRC Admin Panel at drc-admin-panel.vercel.app is connected to a MongoDB Atlas database.
+
+#### GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+
+These two environment variables are used to authenticate users via their Google accounts. To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time - the name does not matter.
+
+Once your project is created, go to 'CREATE CREDENTIALS' -> 'OAuth client ID'
+
+![image](https://user-images.githubusercontent.com/56703347/200133713-88ccab70-54b9-4b49-9999-6495ce7de9e2.png)
+ 
+Click 'CONFIGURE CONSENT SCREEN' then select 'External' and continue. On this next page you can just fill out the required fields 'App name', 'User support email', and 'Developer contact information'. You can SAVE AND CONTINUE past the 'Scopes' and 'Test users' screens, then 'BACK TO DASHBOARD'.
+
+Navigate back to 'Credentials' on the sidebar and go to 'CREATE CREDENTIALS' -> 'OAuth client ID' again. Select 'Web application' for the 'Application type', then scroll down and click 'ADD URI' under 'Authorized redirect URIs' and paste the following link: http://localhost/api/auth/callback/google
+
+![image](https://user-images.githubusercontent.com/56703347/200134060-319612bc-404f-412f-934d-5d9f1bba44ef.png)
+
+Click 'CREATE' and you should see a confirmation pop-up containing both 'Your Client ID' and 'Your Client Secret'. These are the values you should use for GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET respectively.
+
+
+
 
 
 
