@@ -1,19 +1,19 @@
 ## Introduction
 There are nine different environment variables that need to be set to run the DRC Admin Panel. This article provides a description of each one as well as instructions for how to set their values.
 
-By the end your .env.local file should look something like this:
+By the end of this guide your .env.local file should look something like this:
 
 ### Example .env.local
 ```
 MONGODB_URI="mongodb://localhost:27017/drc"
-NEXTAUTH_SECRET=X>XiE;/X-=yO%Beueb-?YL~"z0!/La
+NEXTAUTH_SECRET=secret
 NEXTAUTH_URL=http://localhost:3000/
 PROJECT_ID=your-project-id
 GOOGLE_CLIENT_ID=123456789-q1w2e3r4t5y6u7i8o9p.apps.googleusercontent.com
 GOOGLE_CLIENT_SECRET=ABCDEF-ghijk-1lmnop2qrstu3v4wxyz
 CLIENT_EMAIL=service-account-user@your-project-id.iam.gserviceaccount.com
-PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nreallyLongBase64encodedString\n-----END PRIVATE KEY-----\n"
 BUCKET_NAME=bucket-name
+PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nreallyLongBase64encodedString\n-----END PRIVATE KEY-----\n"
 ```
 
 ### Environment Variables
@@ -38,7 +38,7 @@ For local development this will just be http://localhost:3000/
 
 #### PROJECT_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 
-GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are used to authenticate users via their Google accounts, and PROJECT_ID is used for Google Cloud Storage (which you will set up next). To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time. The project name can be whatever you want but note the 'Project ID' - this is what you will use for the value of PROJECT_ID.
+GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are used to authenticate users via their Google accounts, and PROJECT_ID is used for Google Cloud Storage (which you will set up later) to store mp3 files. To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time. The project name can be whatever you want but note the 'Project ID' - this is what you will use for the value of PROJECT_ID.
 
 Once your project is created, go to 'CREATE CREDENTIALS' -> 'OAuth client ID'
 
@@ -68,4 +68,24 @@ Click 'CONTINUE' then click 'DONE'. It will take you back to the 'Credentials' s
 
 ![image](https://user-images.githubusercontent.com/56703347/200134800-bb7bb6c4-5750-4cf3-a003-108b420ce621.png)
 
+#### PRIVATE_KEY
 
+This is the private key associated with the service account used for accessing Google Cloud Storage.
+
+Click your newly created service account then select the 'KEYS' tab. Next hover over 'ADD KEY' and select 'Create new key'.
+
+![image](https://user-images.githubusercontent.com/56703347/200135130-94a5ea9d-4b6d-430c-bb1d-b99eaea1ecbd.png)
+
+Use the recommended JSON Key type and click 'CREATE'. This will automatically download a .json file. Open this file up in a text editor and you will see several fields including "private_key". The value of this field is what you will use for the value of PRIVATE_KEY.
+
+#### BUCKET_NAME
+
+The BUCKET_NAME is the name of the Google Cloud Storage Bucket that will be used for storing mp3 files. 
+
+To create a Bucket first navigate to https://console.cloud.google.com/storage. You will need to sign up for a free trial but do not fret, it is actually 100% free forever unless you upgrade to a paid account. 
+
+Click 'CREATE', give your bucket a name and 'CONTINUE'. You can 'CONTINUE' past 'Choose where to store your data' and 'Choose a default storage class for your data' - the default settings should be fine. Once you get to 'Choose how to control access to objects' you will need to uncheck 'Prevent public access'.
+
+![image](https://user-images.githubusercontent.com/56703347/200135399-6f5e93ca-df29-431f-8998-6b167de51853.png)
+
+Click 'CONTINUE' again then click 'CREATE'. The bucket name you chose earlier is what you will use for the value of BUCKET_NAME.
