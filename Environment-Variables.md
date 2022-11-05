@@ -1,7 +1,6 @@
-__TOC__
-
 # Introduction
 There are 9 different environment variables that need to be set to run the DRC Admin Panel. This article provides a description of each one as well as instructions for how to set their values.
+
 By the end your .env.local file should look something like this:
 
 # Example .env.local contents
