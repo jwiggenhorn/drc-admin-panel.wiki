@@ -6,11 +6,11 @@ By the end your .env.local file should look something like this:
 ### Example .env.local
 ```
 MONGODB_URI="mongodb://localhost:27017/drc"
-GOOGLE_CLIENT_ID=123456789-q1w2e3r4t5y6u7i8o9p.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=ABCDEF-ghijk-1lmnop2qrstu3v4wxyz
 NEXTAUTH_SECRET=X>XiE;/X-=yO%Beueb-?YL~"z0!/La
 NEXTAUTH_URL=http://localhost:3000/
 PROJECT_ID=your-project-id
+GOOGLE_CLIENT_ID=123456789-q1w2e3r4t5y6u7i8o9p.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=ABCDEF-ghijk-1lmnop2qrstu3v4wxyz
 CLIENT_EMAIL=service-account-user@your-project-id.iam.gserviceaccount.com
 PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nreallyLongBase64encodedString\n-----END PRIVATE KEY-----\n"
 BUCKET_NAME=bucket-name
@@ -24,9 +24,21 @@ This is the [connection string](https://www.mongodb.com/docs/manual/reference/co
 
 The deployed DRC Admin Panel at drc-admin-panel.vercel.app is connected to a MongoDB Atlas database.
 
-#### GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET
+#### NEXTAUTH_SECRET
 
-These two environment variables are used to authenticate users via their Google accounts. To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time - the name does not matter.
+See https://next-auth.js.org/configuration/options#nextauth_secret
+
+Simply put, this can be anything you want. For local development it does not really matter. For production/deployment you should generate a strong password using something like [this](https://randomkeygen.com/).
+
+#### NEXTAUTH_URL
+
+See https://next-auth.js.org/configuration/options#nextauth_url
+
+For local development this will just be http://localhost:3000/
+
+#### PROJECT_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+
+These two environment variables are used to authenticate users via their Google accounts. To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time. The project name can be whatever you want but note the 'Project ID' - this is what you will use for the value of PROJECT_ID.
 
 Once your project is created, go to 'CREATE CREDENTIALS' -> 'OAuth client ID'
 
@@ -38,7 +50,7 @@ Navigate back to 'Credentials' on the sidebar and go to 'CREATE CREDENTIALS' -> 
 
 ![image](https://user-images.githubusercontent.com/56703347/200134060-319612bc-404f-412f-934d-5d9f1bba44ef.png)
 
-Click 'CREATE' and you should see a confirmation pop-up containing both 'Your Client ID' and 'Your Client Secret'. These are the values you should use for GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET respectively.
+Click 'CREATE' and you should see a confirmation pop-up containing both 'Your Client ID' and 'Your Client Secret'. These will be the values you use for GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET respectively.
 
 
 
