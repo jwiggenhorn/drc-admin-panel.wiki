@@ -38,7 +38,7 @@ For local development this will just be http://localhost:3000/
 
 #### PROJECT_ID, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 
-These two environment variables are used to authenticate users via their Google accounts. To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time. The project name can be whatever you want but note the 'Project ID' - this is what you will use for the value of PROJECT_ID.
+GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are used to authenticate users via their Google accounts, and PROJECT_ID is used for Google Cloud Storage (which you will set up next). To set these up, first navigate to https://console.developers.google.com/apis/credentials and sign in with your Google account. You will need to create a project if this is your first time. The project name can be whatever you want but note the 'Project ID' - this is what you will use for the value of PROJECT_ID.
 
 Once your project is created, go to 'CREATE CREDENTIALS' -> 'OAuth client ID'
 
@@ -52,9 +52,20 @@ Navigate back to 'Credentials' on the sidebar and go to 'CREATE CREDENTIALS' -> 
 
 Click 'CREATE' and you should see a confirmation pop-up containing both 'Your Client ID' and 'Your Client Secret'. These will be the values you use for GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET respectively.
 
+#### CLIENT_EMAIL
 
+This is the email address of the service account that will be used for accessing Google Cloud Storage.
 
+To create this service account, navigate back to https://console.developers.google.com/apis/credentials and this time go to 'CREATE CREDENTIALS' -> 'Service account'
 
+![image](https://user-images.githubusercontent.com/56703347/200134651-7d73e480-0749-42c6-948c-a055cfd0f435.png)
 
+Fill out the 'Service account ID' field then click 'CREATE AND CONTINUE'. Click 'Select a role', search for 'Storage Object Admin' and select it.
+
+![image](https://user-images.githubusercontent.com/56703347/200134743-a4ce2562-afbb-4cb0-9c83-21665ba684fd.png)
+
+Click 'CONTINUE' then click 'DONE'. It will take you back to the 'Credentials' screen and you will see your newly created service account. The service account email address is the what you will use for the value of CLIENT_EMAIL.
+
+![image](https://user-images.githubusercontent.com/56703347/200134800-bb7bb6c4-5750-4cf3-a003-108b420ce621.png)
 
 
